@@ -94,7 +94,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
   const [selectedSize, setSelectedSize] = useState<string>('familiar');
   
-  const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const cartTotal = cart.reduce((acc, item) => acc + item.finalPrice * item.cantidad, 0);
 
@@ -239,7 +239,7 @@ export default function App() {
             <section 
               key={category.categoria} 
               id={category.categoria}
-              ref={el => { sectionRefs.current[category.categoria] = el as HTMLDivElement; }}
+              ref={el => { sectionRefs.current[category.categoria] = el; }}
               className="scroll-mt-36"
             >
               <div className="flex items-center gap-3 mb-6">
