@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingCart, MapPin, Plus, Trash2, X, MessageCircle, ChevronRight } from 'lucide-react';
 import { cn } from './lib/utils';
@@ -239,7 +239,7 @@ export default function App() {
             <section 
               key={category.categoria} 
               id={category.categoria}
-              ref={el => sectionRefs.current[category.categoria] = el}
+              ref={el => { sectionRefs.current[category.categoria] = el as HTMLDivElement; }}
               className="scroll-mt-36"
             >
               <div className="flex items-center gap-3 mb-6">
